@@ -2,6 +2,9 @@ package com.superdev.crud_jpa.controller;
 
 import com.superdev.crud_jpa.model.Categoria;
 import com.superdev.crud_jpa.service.CategoriaService;
+import org.hibernate.query.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,6 +24,7 @@ public class CategoriaController {
     public List<Categoria> findAll() {
         return categoriaService.findAll();
     }
+
 
     @GetMapping(value = "/{id}")
     public ResponseEntity<Categoria> findById(@PathVariable int id) {
